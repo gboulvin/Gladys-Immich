@@ -45,6 +45,10 @@ Si la prueba de conexión indica una clave o unos permisos no válidos, cree una
 
 Al editar el dashboard, añada el widget **Foto de Immich** y elija en sus ajustes la cámara de pase que seguir (la cámara debe haberse creado en la pestaña **Descubrimiento**). El widget muestra la foto actual, su leyenda cuando la leyenda incrustada está desactivada, el estado del pase, cómo se accede al servidor Immich (local o nube), el origen y el número de fotos. El botón **Foto siguiente** hace avanzar la cámara de inmediato; **Actualizar** vuelve a leer el álbum o los recuerdos del día. El widget sigue a la cámara: se actualiza con cada foto nueva. Si algo falla, muestra el motivo en lugar de la foto.
 
+## Disparadores de escena
+
+En el editor de escenas hay dos disparadores: **Se muestra una nueva foto de Immich** (variables: cámara, nombre del archivo de la foto, álbum o recuerdos) y **Un pase de Immich tiene un problema** (variables: cámara, descripción del problema; se activa una sola vez cuando un pase empieza a fallar, no en cada reintento). Ambos pueden limitarse a una cámara de pase; sin cámara reaccionan a todas. El disparador de foto se refiere a las fotos del pase automático.
+
 ## Acción de escena «Mostrar la siguiente foto de Immich»
 
 En una escena, la acción **Mostrar la siguiente foto de Immich** hace avanzar la cámara elegida y, si se desea, vuelve a leer antes el origen. Produce tres variables para las acciones siguientes: **Foto mostrada** (verdadero o falso), **Nombre del archivo de la foto** y **Álbum o recuerdos**. Un pase sin configurar o con fallos no hace fallar la escena: **Foto mostrada** vale entonces falso, para que el resto de la escena pueda depender de ello.
