@@ -143,3 +143,33 @@ test('a configuration update restarts the slideshows with the new settings', asy
   assert.equal(gladys.fake.connectionStatus.connected, true);
   assert.equal(gladys.fake.cameraImages.length, 1);
 });
+
+test('fires the photo trigger at each new slide, with a camera the scene can filter on', async (t) => {
+  const { gladys, app } = setup();
+  t.after(() => app.stop());
+
+  await gladys.connect();
+  await settle();
+
+  const [event] = gladys.fake.sceneEvents.filter((e) => e.key === 'photo_displayed');
+  assert.ok(event, 'photo_displayed was fired');
+  assert.equal(event.data.camera, gladys.externalIds('camera', 'immich-slideshow').device);
+  assert.equal(event.data.file_name, 'IMG_1.jpg');
+  assert.equal(event.data.source_name, 'Holidays');
+});
+
+test('fires the problem trigger once per outage', async (t) => {
+  const { gladys, app } = setup({
+    failNext: new ImmichApiError('denied', { status: 401 }),
+  });
+  t.after(() => app.stop());
+
+  await gladys.connect();
+  await settle();
+  await gladys.fake.action('refresh_now').catch(() => {});
+
+  const problems = gladys.fake.sceneEvents.filter((e) => e.key === 'slideshow_problem');
+  assert.equal(problems.length, 1);
+  assert.equal(problems[0].data.camera, gladys.externalIds('camera', 'immich-slideshow').device);
+  assert.match(problems[0].data.message, /clé API/);
+});

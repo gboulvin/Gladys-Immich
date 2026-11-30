@@ -12,6 +12,9 @@
 //   - the transport badge of each camera (local / cloud / unreachable, plus a
 //     degraded dot when Immich answers but the slideshow cannot run).
 //
+// Two scene triggers (src/triggers.js) tell the scenes about a new photo and
+// about a slideshow that starts failing.
+//
 // The same cameras are reachable from four surfaces: the Configuration buttons
 // (manifest `actions`), a scene (`scene_actions`, src/scenes.js), the
 // dashboard widget (`widgets`, src/widgets.js) and the slideshow loop. All of
@@ -33,6 +36,7 @@ import {
 } from './devices/index.js';
 import { errorMessage } from './devices/slideshowCamera.js';
 import { SCENE_ACTIONS } from './scenes.js';
+import { fireSlideshowProblem, firePhotoDisplayed } from './triggers.js';
 import { WIDGETS, refreshWidgets, widgetImage } from './widgets.js';
 
 const logger = createLogger({ name: 'immich-app' });
@@ -112,6 +116,10 @@ export function registerHandlers(gladys, { blueprints = DEVICE_BLUEPRINTS } = {}
       return;
     }
     health.set(blueprint.key, error);
+    if (error) {
+      // Only a change of outcome reaches this point: one trigger per outage.
+      void fireSlideshowProblem(gladys, blueprint, config, error);
+    }
     try {
       await publishHealth();
     } catch (publishError) {
@@ -178,7 +186,10 @@ export function registerHandlers(gladys, { blueprints = DEVICE_BLUEPRINTS } = {}
         blueprint.startPush(gladys, config, {
           onHealth: (error) => reportHealth(blueprint, error),
           // A new photo on a camera: the widget showing it should follow.
-          onSlide: () => refreshWidgets(gladys),
+          onSlide: (slide) => {
+            refreshWidgets(gladys);
+            void firePhotoDisplayed(gladys, blueprint, config, slide);
+          },
         }),
       );
   }

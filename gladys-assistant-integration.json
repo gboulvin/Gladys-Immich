@@ -646,6 +646,130 @@
       "timeout_seconds": 30
     }
   ],
+  "scene_triggers": [
+    {
+      "key": "photo_displayed",
+      "label": {
+        "en": "A new Immich photo is displayed",
+        "fr": "Une nouvelle photo Immich est affichée",
+        "de": "Ein neues Immich-Foto wird angezeigt",
+        "es": "Se muestra una nueva foto de Immich"
+      },
+      "description": {
+        "en": "Fires each time the slideshow puts a new photo on a camera.",
+        "fr": "Se déclenche à chaque fois que le diaporama affiche une nouvelle photo sur une caméra.",
+        "de": "Wird ausgelöst, sobald die Diashow ein neues Foto auf einer Kamera anzeigt.",
+        "es": "Se activa cada vez que el pase muestra una nueva foto en una cámara."
+      },
+      "fields": [
+        {
+          "key": "camera",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Slideshow camera",
+            "fr": "Caméra du diaporama",
+            "de": "Diashow-Kamera",
+            "es": "Cámara del pase"
+          },
+          "description": {
+            "en": "Leave empty to react to any slideshow camera.",
+            "fr": "Laissez vide pour réagir à toutes les caméras de diaporama.",
+            "de": "Leer lassen, um auf jede Diashow-Kamera zu reagieren.",
+            "es": "Déjelo vacío para reaccionar a cualquier cámara de pase."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "camera",
+          "type": "string",
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          }
+        },
+        {
+          "key": "file_name",
+          "type": "string",
+          "label": {
+            "en": "Photo file name",
+            "fr": "Nom du fichier de la photo",
+            "de": "Dateiname des Fotos",
+            "es": "Nombre del archivo de la foto"
+          }
+        },
+        {
+          "key": "source_name",
+          "type": "string",
+          "label": {
+            "en": "Album or memories",
+            "fr": "Album ou souvenirs",
+            "de": "Album oder Erinnerungen",
+            "es": "Álbum o recuerdos"
+          }
+        }
+      ]
+    },
+    {
+      "key": "slideshow_problem",
+      "label": {
+        "en": "An Immich slideshow has a problem",
+        "fr": "Un diaporama Immich rencontre un problème",
+        "de": "Eine Immich-Diashow hat ein Problem",
+        "es": "Un pase de Immich tiene un problema"
+      },
+      "description": {
+        "en": "Fires once when a slideshow starts failing (server unreachable, key refused, empty source).",
+        "fr": "Se déclenche une fois quand un diaporama échoue (serveur injoignable, clé refusée, source vide).",
+        "de": "Wird einmal ausgelöst, wenn eine Diashow ausfällt (Server nicht erreichbar, Schlüssel abgelehnt, leere Quelle).",
+        "es": "Se activa una vez cuando un pase falla (servidor inaccesible, clave rechazada, origen vacío)."
+      },
+      "fields": [
+        {
+          "key": "camera",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Slideshow camera",
+            "fr": "Caméra du diaporama",
+            "de": "Diashow-Kamera",
+            "es": "Cámara del pase"
+          },
+          "description": {
+            "en": "Leave empty to react to any slideshow camera.",
+            "fr": "Laissez vide pour réagir à toutes les caméras de diaporama.",
+            "de": "Leer lassen, um auf jede Diashow-Kamera zu reagieren.",
+            "es": "Déjelo vacío para reaccionar a cualquier cámara de pase."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "camera",
+          "type": "string",
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Problem description",
+            "fr": "Description du problème",
+            "de": "Beschreibung des Problems",
+            "es": "Descripción del problema"
+          }
+        }
+      ]
+    }
+  ],
   "scene_actions": [
     {
       "key": "show_next_photo",

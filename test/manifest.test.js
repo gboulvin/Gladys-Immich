@@ -5,6 +5,7 @@ import { DEFAULT_CONFIG } from '../src/config.js';
 import { DEVICE_BLUEPRINTS } from '../src/devices/index.js';
 import { LANGUAGES } from '../src/i18n.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
+import { SCENE_TRIGGER_KEYS } from '../src/triggers.js';
 import { WIDGETS } from '../src/widgets.js';
 
 const manifest = JSON.parse(
@@ -178,7 +179,6 @@ test('scene actions and widgets require Gladys >= 5.1.0', () => {
   // refuses a lower minimum.
   const [, major, minor] = manifest.gladys_version.match(/>=\s*(\d+)\.(\d+)\.\d+/).map(Number);
   assert.ok(major > 5 || (major === 5 && minor >= 1), manifest.gladys_version);
-  assert.equal(manifest.scene_triggers, undefined, 'no trigger is fired by the code');
 });
 
 test('every scene_actions key has a handler, and vice versa', () => {
@@ -214,5 +214,15 @@ test('dynamic selects declare a source and no static options', () => {
   for (const field of dynamicSelects) {
     assert.equal(field.source, 'devices');
     assert.equal(field.options, undefined, `field "${field.key}": source and options together`);
+  }
+});
+
+test('every scene_triggers key is fired by the code and declares its variables', () => {
+  assert.deepEqual(
+    keysOf(manifest.scene_triggers).sort(),
+    Object.values(SCENE_TRIGGER_KEYS).sort(),
+  );
+  for (const trigger of manifest.scene_triggers) {
+    assert.ok(trigger.fields.length > 0 && trigger.variables.length > 0, trigger.key);
   }
 });

@@ -45,6 +45,10 @@ Si le test de connexion indique une clé ou des permissions invalides, recréez 
 
 Dans l’édition du dashboard, ajoutez le widget **Photo Immich** puis choisissez dans ses réglages la caméra de diaporama à suivre (la caméra doit avoir été créée dans l’onglet **Découverte**). Le widget affiche la photo en cours, sa légende lorsque l’option de légende incrustée est désactivée, l’état du diaporama, le type de connexion au serveur Immich (local ou cloud), la source et le nombre de photos. Le bouton **Photo suivante** fait avancer la caméra immédiatement ; **Actualiser** relit l’album ou les souvenirs du jour. Le widget suit la caméra : il se met à jour à chaque nouvelle photo. En cas de problème, il affiche la raison à la place de la photo.
 
+## Déclencheurs de scène
+
+Deux déclencheurs sont disponibles dans l’éditeur de scènes : **Une nouvelle photo Immich est affichée** (variables : caméra, nom du fichier de la photo, album ou souvenirs) et **Un diaporama Immich rencontre un problème** (variables : caméra, description du problème ; émis une seule fois quand un diaporama se met en échec, pas à chaque nouvel essai). Chacun peut être limité à une caméra de diaporama ; laissez la caméra vide pour réagir à toutes. Le déclencheur de photo concerne les photos publiées par le diaporama automatique.
+
 ## Action de scène « Afficher la photo Immich suivante »
 
 Dans une scène, l’action **Afficher la photo Immich suivante** fait avancer la caméra choisie, en relisant éventuellement d’abord la source. Elle produit trois variables utilisables par les actions suivantes : **Photo affichée** (vrai ou faux), **Nom du fichier de la photo** et **Album ou souvenirs**. Un diaporama non configuré ou en erreur ne fait pas échouer la scène : la variable **Photo affichée** vaut alors faux, ce qui permet de conditionner la suite.

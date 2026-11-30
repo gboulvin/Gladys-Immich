@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Scene triggers “A new Immich photo is displayed” and “An Immich slideshow has a problem”, with a camera filter and variables, in English, French, German and Spanish.
+
 ## [0.4.0] - 2026-10-26
 
 ### Changed

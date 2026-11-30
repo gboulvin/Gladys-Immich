@@ -45,6 +45,10 @@ If the connection test reports an invalid key or permissions, recreate an Immich
 
 While editing the dashboard, add the **Immich photo** widget and pick, in its settings, the slideshow camera to follow (the camera must have been created in the **Discovery** tab). The widget shows the photo on display, its caption when the burned-in caption option is off, the slideshow state, how the Immich server is reached (local or cloud), the source and the number of photos. The **Next photo** button moves the camera on immediately; **Refresh** reads the album or today’s memories again. The widget follows the camera: it updates at every new photo. When something goes wrong, it shows the reason instead of the photo.
 
+## Scene triggers
+
+Two triggers are available in the scene editor: **A new Immich photo is displayed** (variables: camera, photo file name, album or memories) and **An Immich slideshow has a problem** (variables: camera, problem description; fired once when a slideshow starts failing, not at every retry). Both can be limited to one slideshow camera; leave the camera empty to react to any of them. The photo trigger fires for photos published by the automatic slideshow.
+
 ## “Show the next Immich photo” scene action
 
 In a scene, the **Show the next Immich photo** action moves the chosen camera on, optionally re-reading the source first. It produces three variables for the following actions: **Photo displayed** (true or false), **Photo file name** and **Album or memories**. A slideshow that is not configured or failing does not fail the scene: **Photo displayed** is then false, so the rest of the scene can depend on it.

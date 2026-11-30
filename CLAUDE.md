@@ -38,6 +38,7 @@ src/devices/index.js              registry of the cameras + dispatch helpers
 src/devices/slideshowCamera.js    one virtual camera per slideshow profile (1 and 2)
 src/widgets.js                    `immich_photo` dashboard widget (manifest `widgets`)
 src/scenes.js                     `show_next_photo` scene action (manifest `scene_actions`)
+src/triggers.js                   `photo_displayed` and `slideshow_problem` scene triggers (manifest `scene_triggers`)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
 src/transport.js                  local / cloud badge derived from the Immich URL
 src/immichClient.js               Immich REST client (x-api-key, timeouts, typed errors)

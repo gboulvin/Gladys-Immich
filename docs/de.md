@@ -45,6 +45,10 @@ Meldet der Verbindungstest einen ungültigen Schlüssel oder fehlende Berechtigu
 
 Fügen Sie beim Bearbeiten des Dashboards das Widget **Immich-Foto** hinzu und wählen Sie in seinen Einstellungen die zu verfolgende Diashow-Kamera (die Kamera muss im Reiter **Erkennung** erstellt worden sein). Das Widget zeigt das aktuelle Foto, seine Bildunterschrift, wenn die eingefügte Bildunterschrift deaktiviert ist, den Status der Diashow, wie der Immich-Server erreicht wird (lokal oder Cloud), die Quelle und die Anzahl der Fotos. Die Taste **Nächstes Foto** schaltet die Kamera sofort weiter; **Aktualisieren** liest das Album oder die heutigen Erinnerungen erneut. Das Widget folgt der Kamera: Es aktualisiert sich bei jedem neuen Foto. Wenn etwas schiefgeht, zeigt es statt des Fotos den Grund an.
 
+## Szenenauslöser
+
+Im Szeneneditor stehen zwei Auslöser zur Verfügung: **Ein neues Immich-Foto wird angezeigt** (Variablen: Kamera, Dateiname des Fotos, Album oder Erinnerungen) und **Eine Immich-Diashow hat ein Problem** (Variablen: Kamera, Beschreibung des Problems; wird einmal ausgelöst, wenn eine Diashow ausfällt, nicht bei jedem neuen Versuch). Beide lassen sich auf eine Diashow-Kamera beschränken; ohne Kamera reagieren sie auf alle. Der Foto-Auslöser betrifft Fotos der automatischen Diashow.
+
 ## Szenenaktion „Nächstes Immich-Foto anzeigen“
 
 In einer Szene schaltet die Aktion **Nächstes Immich-Foto anzeigen** die gewählte Kamera weiter und liest auf Wunsch zuerst die Quelle neu. Sie liefert drei Variablen für die folgenden Aktionen: **Foto angezeigt** (wahr oder falsch), **Dateiname des Fotos** und **Album oder Erinnerungen**. Eine nicht konfigurierte oder fehlerhafte Diashow lässt die Szene nicht fehlschlagen: **Foto angezeigt** ist dann falsch, sodass der Rest der Szene davon abhängen kann.
