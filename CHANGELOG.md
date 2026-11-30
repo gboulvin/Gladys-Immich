@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-30
+
 ### Added
 
 - Scene triggers “A new Immich photo is displayed” and “An Immich slideshow has a problem”, with a camera filter and variables, in English, French, German and Spanish.
@@ -100,7 +102,8 @@ the notes of the version's GitHub Release.
 - The integration can write to `/data`: the image creates the directory owned by
   the `node` user, a new Docker volume was owned by root.
 
-[Unreleased]: https://github.com/gboulvin/Gladys-Immich/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/gboulvin/Gladys-Immich/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/gboulvin/Gladys-Immich/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/gboulvin/Gladys-Immich/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/gboulvin/Gladys-Immich/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/gboulvin/Gladys-Immich/compare/v0.2.0...v0.3.0
