@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-26
+
 ### Security
 
 - Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
@@ -110,7 +112,8 @@ the notes of the version's GitHub Release.
 - The integration can write to `/data`: the image creates the directory owned by
   the `node` user, a new Docker volume was owned by root.
 
-[Unreleased]: https://github.com/gboulvin/Gladys-Immich/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/gboulvin/Gladys-Immich/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/gboulvin/Gladys-Immich/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/gboulvin/Gladys-Immich/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/gboulvin/Gladys-Immich/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/gboulvin/Gladys-Immich/compare/v0.3.0...v0.3.1
