@@ -52,16 +52,26 @@ function shuffle(items, random = Math.random) {
   return result;
 }
 
+// One formatter per locale, built once: each Intl.DateTimeFormat holds native
+// ICU memory the garbage collector does not see, so one per caption would grow
+// the container's memory until it is killed.
+const dateFormats = new Map();
+
 function formatDate(value, locale) {
   const date = assetDate({ fileCreatedAt: value });
   if (!date) {
     return '';
   }
-  return new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(date);
+  let format = dateFormats.get(locale);
+  if (!format) {
+    format = new Intl.DateTimeFormat(locale, {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+    dateFormats.set(locale, format);
+  }
+  return format.format(date);
 }
 
 /**
